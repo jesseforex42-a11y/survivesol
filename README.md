@@ -17,7 +17,7 @@
 | **Live Judge Trace (CoinGecko + Mainnet SPL + Devnet)** | https://survivesol-api-814530091538.us-west1.run.app/api/judge-trace |
 | **Live Full Cohort Study JSON (`?minTvl=25000`)** | https://survivesol-api-814530091538.us-west1.run.app/api/study |
 | **Direct Reproducible Cohort CSV Export** | https://survivesol-api-814530091538.us-west1.run.app/api/study.csv |
-| **1080p Narrated Live Walkthrough Video** | [`docs/survivesol_demo_1080p.mp4`](docs/survivesol_demo_1080p.mp4) ([Direct Pages Stream](https://jesseforex42-a11y.github.io/survivesol/survivesol_demo_1080p.mp4)) |
+| **1080p Narrated Live Walkthrough Video** | **YouTube HD:** https://youtu.be/k9KsSkPyNAQ · [`docs/survivesol_demo_1080p.mp4`](docs/survivesol_demo_1080p.mp4) ([Direct Pages Stream](https://jesseforex42-a11y.github.io/survivesol/survivesol_demo_1080p.mp4)) |
 | **Automated Test Suite (`node --test`)** | **30 / 30 PASS** (Survival Engine, Live Mainnet USDC/BONK SPL Mint Byte Decoding, Embed SVG Escaping, Devnet SPL Memo v2) |
 
 ---
