@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurviveSol — The 24-Hour Liquidity Cliff on Solana | AlphaRail Research</title>
+  <meta name="description" content="Live empirical Solana launchpad survival observatory & editorial data story by AlphaRail Studio. Real CoinGecko pool depth paired with live Solana Mainnet SPL Mint/Freeze authority auditing." />
+  <meta name="theme-color" content="#FBFBF8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111827'/%3E%3Crect x='0' y='0' width='32' height='5' fill='%23B91C1C'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23FBFBF8'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Opaque Editorial Masthead -->
+  <header class="masthead" id="top">
+    <div class="masthead-crimson-rule" aria-hidden="true"></div>
+    <div class="container masthead-inner">
+      <div class="masthead-brand-group">
+        <a href="#top" class="masthead-logo">
+          <span class="masthead-wordmark">SurviveSol</span>
+        </a>
+        <span class="masthead-tag">ALPHARAIL RESEARCH</span>
+        <span class="cohort-live-pill" id="masthead-cohort-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="masthead-cohort-text">Live · Auditing Cohort…</span>
+        </span>
+      </div>
+
+      <nav class="masthead-nav" aria-label="Article sections">
+        <a href="#findings" class="nav-link">Key Findings</a>
+        <a href="#charts" class="nav-link">Survival Charts</a>
+        <a href="#venue-paradox" class="nav-link">Venue Paradox</a>
+        <a href="#embed-share" class="nav-link">Embed &amp; Share</a>
+      </nav>
+
+      <div class="masthead-attribution">
+        <span class="coingecko-badge" title="Live pool liquidity, volume & age feeds powered by CoinGecko API">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" stroke="#0F766E" stroke-width="1.4"/>
+            <path d="M5 9.5C6 11 10 11 11 8.5C11.5 7 10 5.5 8 5.5C6.2 5.5 5 6.8 5 8.2" stroke="#0F766E" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          Data powered by CoinGecko API
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-canvas">
+    <!-- Front-Page Lead Story & Threshold Lab -->
+    <section class="container lead-section">
+      <div class="lead-kicker-row">
+        <span class="editorial-kicker">EMPIRICAL SOLANA LIQUIDITY DISPATCH</span>
+        <span class="kicker-sep" aria-hidden="true">·</span>
+        <span class="mono-meta" id="lead-timestamp">UTC Snapshot: Syncing…</span>
+      </div>
+
+      <h1 class="lead-headline">
+        The 24-Hour Liquidity Cliff: <em>Which Solana Launchpads Actually Survive?</em>
+      </h1>
+
+      <p class="lead-deck" id="lead-deck">
+        Auditing live Solana token pools across PumpSwap, Meteora, Raydium, and Orca reveals a stark survival divide: headline launch counts mask severe early-hour attrition, while the highest-surviving venues harbor unexpected on-chain Mint Authority risks.
+      </p>
+
+      <!-- Interactive Survival Definition Bar -->
+      <div class="threshold-bar" role="region" aria-label="Interactive survival definition controls">
+        <div class="threshold-bar-copy">
+          <span class="threshold-eyebrow">TEST THE DEFINITION YOURSELF</span>
+          <p class="threshold-formula" id="threshold-formula">
+            ALIVE = TVL ≥ <strong class="mono">$25.0K</strong> · 24h Vol ≥ <strong class="mono">$5.0K</strong> · Two-way trading (sells &gt; 0 or ≥10 tx)
+          </p>
+        </div>
+        <div class="threshold-pills" id="threshold-pills" role="group" aria-label="Liquidity threshold presets">
+          <button type="button" class="threshold-btn" data-preset="strict" data-tvl="100000" data-vol="20000">
+            <span class="btn-title">Strict $100K</span>
+            <span class="btn-sub">TVL ≥ $100K · Vol ≥ $20K</span>
+          </button>
+          <button type="button" class="threshold-btn is-active" data-preset="standard" data-tvl="25000" data-vol="5000" aria-pressed="true">
+            <span class="btn-title">Standard $25K</span>
+            <span class="btn-sub">TVL ≥ $25K · Vol ≥ $5K</span>
+          </button>
+          <button type="button" class="threshold-btn" data-preset="micro" data-tvl="10000" data-vol="2000">
+            <span class="btn-title">Micro $10K</span>
+            <span class="btn-sub">TVL ≥ $10K · Vol ≥ $2K</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Newspaper Key-Stat Strip -->
+      <div class="kpi-strip" aria-label="Headline cohort metrics">
+        <article class="kpi-card">
+          <div class="kpi-label">Cohort Alive Rate</div>
+          <div class="kpi-value teal-ink" id="kpi-alive-rate">—%</div>
+          <div class="kpi-sub" id="kpi-alive-sub">Loading live cohort…</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">&lt;24h Fresh Launch Survival</div>
+          <div class="kpi-value crimson-ink" id="kpi-fresh-rate">—%</div>
+          <div class="kpi-sub" id="kpi-fresh-sub">vs 30d+ survival rate</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Median Cohort TVL</div>
+          <div class="kpi-value" id="kpi-median-tvl">$—</div>
+          <div class="kpi-sub" id="kpi-median-vol">24h Vol $—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">On-Chain Mint Revoked</div>
+          <div class="kpi-value" id="kpi-mint-revoked">—%</div>
+          <div class="kpi-sub" id="kpi-mint-sub">Mainnet SPL byte-audited</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Auto-Written Editorial Findings -->
+    <section class="container editorial-section" id="findings">
+      <div class="section-header">
+        <div>
+          <span class="section-num">SECTION 01 · WHAT THE NUMBERS MEAN</span>
+          <h2 class="section-title">Five Empirical Findings From the Live Cohort</h2>
+        </div>
+        <p class="section-note">
+          Auto-computed from live CoinGecko pool liquidity paired with Solana Mainnet SPL Token &amp; Token-2022 account decoding.
+        </p>
+      </div>
+
+      <div class="insights-grid" id="insights-grid" aria-live="polite">
+        <div class="insight-skeleton">Loading empirical insights…</div>
+      </div>
+    </section>
+
+    <!-- Section 2: Dual Interactive Publication SVG Charts -->
+    <section class="container editorial-section" id="charts">
+      <div class="section-header">
+        <div>
+          <span class="section-num">SECTION 02 · THE LIQUIDITY CLIFF &amp; POOL DISTRIBUTION</span>
+          <h2 class="section-title">Age-Cohort Mortality vs. Venue Liquidity Depth</h2>
+        </div>
+        <p class="section-note">
+          Inspect how survival climbs after the first 24 hours—and where individual pools cluster relative to the active survival bar.
+        </p>
+      </div>
+
+      <div class="charts-grid">
+        <!-- Chart 1: Age-Cohort Survival & Median TVL -->
+        <article class="chart-plate">
+          <div class="plate-head">
+            <div>
+              <span class="plate-kicker">CHART 1 · AGE GRADIENT</span>
+              <h3 class="plate-title">Survival &amp; Median TVL by Pool Age Cohort</h3>
+              <p class="plate-subtitle">Share of pools classified ALIVE, ZOMBIE, or DEAD across launch age brackets.</p>
+            </div>
+            <div class="chart-legend" aria-label="Survival status legend">
+              <span class="legend-item"><i class="swatch swatch-alive"></i>Alive</span>
+              <span class="legend-item"><i class="swatch swatch-zombie"></i>Zombie</span>
+              <span class="legend-item"><i class="swatch swatch-dead"></i>Dead</span>
+            </div>
+          </div>
+
+          <div class="svg-wrap" id="cohort-chart-wrap">
+            <svg id="cohort-chart-svg" viewBox="0 0 680 340" role="img" aria-label="Grouped survival chart by pool age cohort"></svg>
+          </div>
+
+          <div class="plate-footer">
+            <span>Note: Sample counts (<span class="mono">n</span>) and median TVL appear above each cohort column.</span>
+            <span class="mono">CoinGecko Pool Age</span>
+          </div>
+        </article>
+
+        <!-- Chart 2: Log-TVL vs Log-Age Scatterplot -->
+        <article class="chart-plate">
+          <div class="plate-head">
+            <div>
+              <span class="plate-kicker">CHART 2 · POOL-LEVEL SCATTERPLOT</span>
+              <h3 class="plate-title">Log-Scale Liquidity (TVL) vs. Pool Age</h3>
+              <p class="plate-subtitle" id="scatter-subtitle">All audited Solana pools plotted by age and TVL; red rings indicate active Mint Authority.</p>
+            </div>
+            <div class="scatter-controls">
+              <div class="venue-filter-pills" id="scatter-venue-filters" role="group" aria-label="Filter scatterplot by venue">
+                <button type="button" class="mini-pill is-active" data-venue="ALL">All</button>
+                <button type="button" class="mini-pill" data-venue="PumpSwap / Pump.fun">PumpSwap</button>
+                <button type="button" class="mini-pill" data-venue="Meteora (DLMM/DBC)">Meteora</button>
+                <button type="button" class="mini-pill" data-venue="Raydium (CLMM/AMM/LaunchLab)">Raydium</button>
+                <button type="button" class="mini-pill" data-venue="Orca Whirlpool">Orca</button>
+              </div>
+              <label class="risk-toggle">
+                <input type="checkbox" id="scatter-mint-risk-only" />
+                <span>Active Mint Risk only</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="scatter-legend-row">
+            <span class="legend-item"><i class="dot dot-pumpswap"></i>PumpSwap</span>
+            <span class="legend-item"><i class="dot dot-meteora"></i>Meteora</span>
+            <span class="legend-item"><i class="dot dot-raydium"></i>Raydium</span>
+            <span class="legend-item"><i class="dot dot-orca"></i>Orca</span>
+            <span class="legend-item"><i class="dot dot-risk-ring"></i>Active Mint Authority Ring</span>
+          </div>
+
+          <div class="svg-wrap" id="scatter-chart-wrap">
+            <svg id="scatter-chart-svg" viewBox="0 0 680 350" role="img" aria-label="Log-scale TVL vs Pool Age scatterplot"></svg>
+          </div>
+
+          <div class="plate-footer">
+            <span>Dashed horizontal line marks active survival TVL bar; vertical line marks 24h cliff.</span>
+            <span class="mono" id="scatter-count-label">N = 0 plotted</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: The Venue Paradox Matrix & Cohort Explorer -->
+    <section class="container editorial-section" id="venue-paradox">
+      <div class="section-header">
+        <div>
+          <span class="section-num">SECTION 03 · THE VENUE PARADOX</span>
+          <h2 class="section-title">Launchpad Economics vs. On-Chain Mint Hygiene</h2>
+        </div>
+        <p class="section-note">
+          High survival rate does not guarantee revoked token supply control—each venue trades depth for decentralization differently.
+        </p>
+      </div>
+
+      <!-- Paradox Callout Strip -->
+      <div class="paradox-callout" id="paradox-callout">
+        <div class="paradox-badge">THE MINT-AUTHORITY PARADOX</div>
+        <p class="paradox-text" id="paradox-text">
+          Comparing survival against on-chain SPL Mint decoding exposes a striking inversion between launchpad liquidity retention and token authority renunciation.
+        </p>
+      </div>
+
+      <!-- Venue Comparison Table Plate -->
+      <div class="table-plate">
+        <div class="table-scroll-wrap">
+          <table class="editorial-table" id="venue-table">
+            <thead>
+              <tr>
+                <th>Launchpad / DEX Venue</th>
+                <th class="num">Pools</th>
+                <th>Alive Rate</th>
+                <th class="num">Median TVL</th>
+                <th class="num">Median 24h Vol</th>
+                <th class="num">Vol / TVL</th>
+                <th class="num">Mint Revoked</th>
+                <th class="num">Freeze Revoked</th>
+              </tr>
+            </thead>
+            <tbody id="venue-table-body">
+              <tr><td colspan="8" class="table-empty">Loading venue matrix…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Filterable Pool Explorer -->
+      <div class="explorer-block">
+        <div class="explorer-toolbar">
+          <div class="explorer-title-group">
+            <h3 class="explorer-heading">Audited Pool Ledger</h3>
+            <span class="mono-meta" id="explorer-count-badge">Showing 0 of 0 pools</span>
+          </div>
+          <div class="explorer-filters">
+            <input
+              type="search"
+              id="pool-search-input"
+              class="editorial-input"
+              placeholder="Search symbol, name, or mint…"
+              aria-label="Search pools by symbol, name, or mint address"
+            />
+            <select id="pool-venue-select" class="editorial-select" aria-label="Filter by launchpad venue">
+              <option value="ALL">All Venues</option>
+              <option value="PumpSwap / Pump.fun">PumpSwap / Pump.fun</option>
+              <option value="Meteora (DLMM/DBC)">Meteora (DLMM/DBC)</option>
+              <option value="Raydium (CLMM/AMM/LaunchLab)">Raydium</option>
+              <option value="Orca Whirlpool">Orca Whirlpool</option>
+            </select>
+            <select id="pool-status-select" class="editorial-select" aria-label="Filter by survival status">
+              <option value="ALL">All Statuses</option>
+              <option value="ALIVE">ALIVE only</option>
+              <option value="ZOMBIE">ZOMBIE only</option>
+              <option value="DEAD">DEAD only</option>
+              <option value="MINT_RISK">Active Mint Risk</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-plate">
+          <div class="table-scroll-wrap">
+            <table class="editorial-table pool-ledger-table">
+              <thead>
+                <tr>
+                  <th>Token / Pool</th>
+                  <th>Venue</th>
+                  <th class="num">Age</th>
+                  <th class="num">TVL (USD)</th>
+                  <th class="num">24h Volume</th>
+                  <th>Status</th>
+                  <th>On-Chain Authority</th>
+                </tr>
+              </thead>
+              <tbody id="pool-table-body">
+                <tr><td colspan="7" class="table-empty">Loading pool ledger…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="explorer-footer">
+          <button type="button" class="editorial-btn-secondary" id="toggle-show-all-btn">Show All Pools</button>
+          <a href="https://survivesol-api-814530091538.us-west1.run.app/api/study.csv" id="csv-download-link" class="editorial-btn-secondary" download="survivesol-cohort.csv">
+            Download Full Cohort CSV ↘
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Built for Writers to Share & Embed -->
+    <section class="container editorial-section" id="embed-share">
+      <div class="section-header">
+        <div>
+          <span class="section-num">SECTION 04 · BUILT FOR WRITERS TO SHARE &amp; EMBED</span>
+          <h2 class="section-title">Live Citation Cards, Newsletter Thread &amp; Solana Receipt</h2>
+        </div>
+        <p class="section-note">
+          Drop self-updating survival graphics directly into Substack, GitHub, X threads, or anchor the cohort digest on Solana Devnet.
+        </p>
+      </div>
+
+      <div class="share-grid">
+        <!-- Left Column: Live SVG Embed + PNG Export -->
+        <article class="editorial-panel">
+          <div class="panel-head">
+            <span class="plate-kicker">LIVE WRITER EMBED</span>
+            <h3 class="plate-title">Auto-Updating SVG Card &amp; 1200×675 Editorial PNG</h3>
+            <p class="plate-subtitle">Served live from <span class="mono">/embed/survival-card.svg</span> — reflects the active survival threshold.</p>
+          </div>
+
+          <div class="embed-preview-frame">
+            <img
+              id="embed-svg-preview"
+              src="https://survivesol-api-814530091538.us-west1.run.app/embed/survival-card.svg"
+              alt="SurviveSol Live Solana Launchpad Survival Card"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="embed-tabs-row">
+            <div class="tab-group" role="tablist" aria-label="Embed snippet format">
+              <button type="button" class="tab-btn is-active" data-embed-tab="html" role="tab" aria-selected="true">HTML &lt;img&gt;</button>
+              <button type="button" class="tab-btn" data-embed-tab="markdown" role="tab" aria-selected="false">Markdown (GitHub / Substack)</button>
+            </div>
+            <button type="button" class="editorial-btn-secondary btn-compact" id="copy-embed-btn">Copy Snippet</button>
+          </div>
+
+          <pre class="code-box" id="embed-code-box" tabindex="0"></pre>
+
+          <div class="panel-actions-row">
+            <button type="button" class="editorial-btn-primary" id="download-png-btn">
+              <span>Download 1200×675 Editorial PNG Card</span>
+              <span class="btn-icon-circle" aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Right Column: Thread Box + Solana Devnet SPL Memo Attestation -->
+        <div class="share-right-stack">
+          <article class="editorial-panel">
+            <div class="panel-head-inline">
+              <div>
+                <span class="plate-kicker">NEWSLETTER &amp; X DISPATCH</span>
+                <h3 class="plate-title">Auto-Written Research Thread</h3>
+              </div>
+              <button type="button" class="editorial-btn-secondary btn-compact" id="copy-thread-btn">Copy Research Thread</button>
+            </div>
+            <pre class="thread-box" id="share-thread-box">Loading formatted research thread…</pre>
+          </article>
+
+          <article class="editorial-panel attestation-panel">
+            <div class="panel-head">
+              <span class="plate-kicker">IMMUTABLE SOLANA DEVNET RECEIPT · SPL MEMO V2</span>
+              <h3 class="plate-title">Verifiable Research Snapshot Hash</h3>
+              <p class="plate-subtitle">Deterministic SHA-256 over all sorted pool metrics and thresholds, ready to anchor via Solana Devnet Memo.</p>
+            </div>
+
+            <div class="hash-ledger">
+              <div class="hash-row">
+                <span class="hash-label">SHA-256 Digest</span>
+                <code class="hash-value" id="attest-sha256">—</code>
+              </div>
+              <div class="hash-row">
+                <span class="hash-label">SPL Memo Payload</span>
+                <code class="hash-value" id="attest-memo-preview">—</code>
+              </div>
+            </div>
+
+            <div class="attest-actions">
+              <button type="button" class="editorial-btn-primary" id="inspect-memo-tx-btn">
+                <span>Generate &amp; Inspect Base64 SPL Memo Tx (No Wallet Needed)</span>
+                <span class="btn-icon-circle" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="editorial-btn-secondary" id="connect-wallet-btn">
+                Connect Phantom / Solflare (Devnet)
+              </button>
+            </div>
+
+            <div class="wallet-status-note" id="wallet-status-note" aria-live="polite"></div>
+
+            <div class="tx-inspector" id="tx-inspector" hidden>
+              <div class="tx-inspector-head">
+                <span class="tx-badge">DEVNET TX BUILT · UNSIGNED BASE64</span>
+                <button type="button" class="editorial-btn-secondary btn-compact" id="copy-tx-b64-btn">Copy Base64</button>
+              </div>
+              <div class="tx-meta-grid" id="tx-meta-grid"></div>
+              <pre class="code-box tx-b64-box" id="tx-b64-box"></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Verification Telemetry Strip & Editorial Footer -->
+  <footer class="editorial-footer">
+    <div class="container">
+      <div class="telemetry-strip" id="telemetry-strip">
+        <div class="telemetry-item">
+          <span class="telemetry-k">Solana Mainnet Slot</span>
+          <span class="telemetry-v mono" id="tel-mainnet-slot">Syncing…</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-k">Mints Byte-Audited</span>
+          <span class="telemetry-v mono" id="tel-mints-audited">—</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-k">Solana Devnet Blockhash</span>
+          <span class="telemetry-v mono" id="tel-devnet-hash">Syncing…</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-k">CoinGecko SWR Cache</span>
+          <span class="telemetry-v mono" id="tel-cg-swr">Syncing…</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-k">Verification Suite</span>
+          <span class="telemetry-v mono teal-ink" id="tel-tests">30 / 30 Passing</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <strong class="footer-wordmark">SurviveSol</strong>
+          <span class="footer-divider">·</span>
+          <span>Built by <strong>AlphaRail Studio</strong></span>
+          <span class="footer-divider">·</span>
+          <span>Data powered by <strong>CoinGecko API</strong></span>
+        </div>
+        <div class="footer-links">
+          <a href="https://survivesol-api-814530091538.us-west1.run.app/api/study" target="_blank" rel="noopener noreferrer">Live JSON API</a>
+          <a href="https://survivesol-api-814530091538.us-west1.run.app/api/judge-trace" target="_blank" rel="noopener noreferrer">Judge Trace</a>
+          <a href="https://survivesol-api-814530091538.us-west1.run.app/api/study.csv" target="_blank" rel="noopener noreferrer">Cohort CSV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Tooltip for Interactive SVG Charts -->
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
