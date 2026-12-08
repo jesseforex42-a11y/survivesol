@@ -288,14 +288,14 @@ function generateInsights({ summary, ageCohorts, venues, enrichedPools, threshol
   return insights.slice(0, 5);
 }
 
-function buildShareThreadText({ summary, venues, insights, snapshotHash, capturedAt }) {
-  const topVenue = [...venues]
-    .filter((v) => v.poolCount > 0)
+function buildShareThreadText({ summary, venues, insights, snapshotHash, capturedAt, thresholds = DEFAULT_THRESHOLDS }) {
+  const qualifiedVenues = venues.filter((v) => v.poolCount >= 3);
+  const topVenue = [...(qualifiedVenues.length ? qualifiedVenues : venues.filter((v) => v.poolCount > 0))]
     .sort((a, b) => b.aliveRatePct - a.aliveRatePct || b.medianTvlUsd - a.medianTvlUsd)[0];
 
   const lines = [
     `1/ Solana Launchpad Survival Study (N=${summary.totalPools} live pools via CoinGecko + Mainnet SPL Audit):`,
-    `- ALIVE (>= ${fmtUsd(DEFAULT_THRESHOLDS.minTvlUsd)} TVL + ${fmtUsd(DEFAULT_THRESHOLDS.minVolUsd)} 24h Vol): ${summary.aliveCount} (${summary.aliveRatePct}%)`,
+    `- ALIVE (>= ${fmtUsd(thresholds.minTvlUsd)} TVL + ${fmtUsd(thresholds.minVolUsd)} 24h Vol): ${summary.aliveCount} (${summary.aliveRatePct}%)`,
     `- ZOMBIE (thin depth): ${summary.zombieCount} (${summary.zombieRatePct}%) | DEAD / Honeypot: ${summary.deadCount} (${summary.deadRatePct}%)`,
     "",
     `2/ Venue & On-Chain Reality:`,
@@ -408,6 +408,7 @@ export function buildSurvivalStudy({
     insights,
     snapshotHash,
     capturedAt,
+    thresholds,
   });
 
   return {
